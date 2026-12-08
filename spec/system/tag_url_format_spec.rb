@@ -30,4 +30,12 @@ RSpec.describe "Tag URL format", system: true do
 
     expect(sidebar_tags).to have_tag_link(tag: tag, category: category)
   end
+
+  it "keeps tag and category notifications available on mobile", mobile: true do
+    [tag.url, category.url].each do |url|
+      visit(url)
+      find(".notifications-tracking-trigger").click
+      expect(page).to have_css(".notifications-tracking-btn", minimum: 1)
+    end
+  end
 end

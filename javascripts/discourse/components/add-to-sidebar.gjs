@@ -12,13 +12,16 @@ export default class AddToSidebar extends Component {
     const { category, tag } = this.args;
 
     if (category) {
-      return get(this.currentUser, "sidebar_category_ids")?.includes(
-        category.id
+      return (
+        get(this.currentUser, "sidebar_category_ids")?.includes(category.id) ??
+        false
       );
     }
 
-    return get(this.currentUser, "sidebar_tags")?.some(
-      (savedTag) => savedTag.name === tag.name
+    return (
+      get(this.currentUser, "sidebar_tags")?.some(
+        (savedTag) => savedTag.name === tag.name
+      ) ?? false
     );
   }
 
@@ -66,6 +69,8 @@ export default class AddToSidebar extends Component {
     {{#if (or @category @tag)}}
       <DButton
         @action={{this.toggleInSidebar}}
+        @ariaLabel={{themePrefix "show_in_sidebar"}}
+        @ariaPressed={{this.isInSidebar}}
         @icon={{if this.isInSidebar "star" "far-star"}}
         class="btn-default add-to-sidebar {{if this.isInSidebar 'in-sidebar'}}"
       />

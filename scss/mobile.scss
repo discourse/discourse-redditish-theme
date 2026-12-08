@@ -40,18 +40,19 @@
   .categories-list {
     .navigation-controls {
       right: 1.25em;
-      bottom: 1em;
+      bottom: calc(
+        var(--footer-nav-height, 0px) + env(safe-area-inset-bottom) + 1em
+      );
       top: unset;
 
-      .bulk-select {
-        display: none;
-      }
-
       #create-topic {
-        display: flex;
         background: var(--tertiary);
         color: var(--secondary);
         box-shadow: var(--shadow-card);
+
+        .d-button-label {
+          display: none;
+        }
 
         .d-icon {
           color: var(--secondary);

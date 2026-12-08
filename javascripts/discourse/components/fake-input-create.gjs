@@ -1,10 +1,8 @@
 import Component from "@glimmer/component";
-import { on } from "@ember/modifier";
 import { action } from "@ember/object";
 import { service } from "@ember/service";
-import TopicDraftsDropdown from "discourse/components/topic-drafts-dropdown";
+import CreateTopicButton from "discourse/components/create-topic-button";
 import avatar from "discourse/helpers/avatar";
-import { i18n } from "discourse-i18n";
 
 export default class FakeInputCreate extends Component {
   @service composer;
@@ -33,16 +31,14 @@ export default class FakeInputCreate extends Component {
           <a href="/u/{{this.currentUser.username}}">
             {{avatar this.currentUser imageSize="medium"}}
           </a>
-          <button
-            type="button"
-            class="custom-post-bar-input"
-            {{on "click" this.createTopic}}
-          >
-            {{i18n (themePrefix "post_input_placeholder")}}
-          </button>
-          {{#if this.currentUser.draft_count}}
-            <TopicDraftsDropdown />
-          {{/if}}
+          <CreateTopicButton
+            @action={{this.createTopic}}
+            @btnClass="custom-post-bar-input"
+            @btnId="custom-post-bar-create-topic"
+            @canCreateTopic={{this.currentUser.can_create_topic}}
+            @label={{themePrefix "post_input_placeholder"}}
+            @showDrafts={{this.currentUser.draft_count}}
+          />
         </div>
       </div>
     {{/if}}
