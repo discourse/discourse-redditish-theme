@@ -5,6 +5,7 @@ import { action } from "@ember/object";
 import { service } from "@ember/service";
 import ShareTopicModal from "discourse/components/modal/share-topic";
 import PluginOutlet from "discourse/components/plugin-outlet";
+import BulkSelectCheckbox from "discourse/components/topic-list/bulk-select-checkbox";
 import TopicExcerpt from "discourse/components/topic-list/topic-excerpt";
 import TopicLink from "discourse/components/topic-list/topic-link";
 import UnreadIndicator from "discourse/components/topic-list/unread-indicator";
@@ -45,11 +46,15 @@ export default class TopicCard extends Component {
 
   @action
   openTopic(event) {
-    // other links in the card (category, poster, tags) go where they point
-    if (event.target.closest("a:not(.raw-link)")) {
+    if (
+      this.args.bulkSelectEnabled ||
+      event.defaultPrevented ||
+      event.target.closest("a, button, input, label")
+    ) {
       return;
     }
 
+    event.stopPropagation();
     const { topic, onNavigate } = this.args;
 
     if (wantsNewWindow(event)) {
@@ -71,6 +76,14 @@ export default class TopicCard extends Component {
     {{! template-lint-disable no-invalid-interactive }}
     <div {{on "click" this.openTopic}} class="custom-topic-layout">
       <div class="custom-topic-layout_meta">
+        {{#if @bulkSelectEnabled}}
+          <BulkSelectCheckbox
+            aria-label={{@topic.title}}
+            @isSelected={{@isSelected}}
+            @onToggle={{@onBulkSelectToggle}}
+            @topic={{@topic}}
+          />
+        {{/if}}
         {{#unless (or @hideCategory @topic.isPinnedUncategorized)}}
           {{#unless @compact}}
             <PluginOutlet
@@ -112,7 +125,7 @@ export default class TopicCard extends Component {
           {{on "focus" this.onTitleFocus}}
           {{on "blur" this.onTitleBlur}}
           @topic={{@topic}}
-          class="raw-link raw-topic-link"
+          class={{unless @compact "raw-link raw-topic-link"}}
         />
 
         {{#unless @compact}}
@@ -175,11 +188,11 @@ export default class TopicCard extends Component {
           {{i18n "replies"}}
         </span>
 
-        {{#unless @compact}}
-          <span {{on "click" this.share}} class="share-toggle">
+        {{#unless (or @compact @bulkSelectEnabled)}}
+          <button type="button" {{on "click" this.share}} class="share-toggle">
             {{icon "link"}}
             {{i18n "post.quote_share"}}
-          </span>
+          </button>
         {{/unless}}
       </div>
     </div>

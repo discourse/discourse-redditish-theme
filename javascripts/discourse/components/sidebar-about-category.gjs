@@ -2,10 +2,10 @@ import Component from "@glimmer/component";
 import { action, get } from "@ember/object";
 import { service } from "@ember/service";
 import { htmlSafe } from "@ember/template";
+import CategoryNotificationsTracking from "discourse/components/category-notifications-tracking";
 import categoryLink from "discourse/helpers/category-link";
 import { NotificationLevels } from "discourse/lib/notification-levels";
 import { getCategoryAndTagUrl } from "discourse/lib/url";
-import CategoryNotificationsButton from "discourse/select-kit/components/category-notifications-button";
 import { or } from "discourse/truth-helpers";
 import { i18n } from "discourse-i18n";
 import AddToSidebar from "./add-to-sidebar";
@@ -69,11 +69,14 @@ export default class SidebarAboutCategory extends Component {
           {{#if this.currentUser}}
             <div class="custom-right-sidebar_controls">
               <CreateTopicButton class="btn-default" @icon="plus" />
-              <CategoryNotificationsButton
-                @value={{this.categoryNotificationLevel}}
-                @category={{this.category}}
-                @onChange={{this.changeCategoryNotificationLevel}}
-              />
+              {{#unless this.category.deleted}}
+                <CategoryNotificationsTracking
+                  @levelId={{this.categoryNotificationLevel}}
+                  @onChange={{this.changeCategoryNotificationLevel}}
+                  @showCaret={{false}}
+                  @showFullTitle={{false}}
+                />
+              {{/unless}}
 
               <AddToSidebar @category={{this.category}} />
             </div>

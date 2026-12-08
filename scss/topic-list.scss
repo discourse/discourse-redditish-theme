@@ -1,3 +1,5 @@
+@use "lib/viewport";
+
 body.tags-page,
 body.category,
 .navigation-topics,
@@ -7,18 +9,23 @@ body.category,
     right: 0;
     top: calc(var(--header-offset) + 1em);
     z-index: z("header") - 1;
-
-    #create-topic,
-    .select-kit.single-select.dropdown-select-box.notifications-button,
-    .topic-drafts-menu-trigger,
-    .notifications-tracking-trigger {
-      display: none;
-    }
   }
 }
 
-.d-combo-button.topic-create-button__combo {
-  display: none;
+@include viewport.from(sm) {
+  .list-controls:has(.custom-post-bar)
+    .navigation-controls
+    .topic-create-button__combo {
+    display: none;
+  }
+}
+
+@media screen and (width > 1160px) {
+  body:has(.custom-right-sidebar_controls .notifications-tracking-trigger) {
+    .navigation-controls .notifications-tracking-trigger {
+      display: none;
+    }
+  }
 }
 
 .topic-above-suggested-outlet,
@@ -117,6 +124,19 @@ div.education {
 
 .topic-list {
   display: flex;
+  flex-direction: column;
+
+  &:not(.bulk-select-enabled) .topic-list-header {
+    display: none;
+  }
+
+  &.bulk-select-enabled .topic-list-header {
+    display: block;
+
+    th:not(.bulk-select, .default) {
+      display: none;
+    }
+  }
 
   .topic-list-item {
     &.visited {
@@ -239,6 +259,15 @@ div.education {
     span {
       margin-right: 0.5em;
     }
+
+    .share-toggle {
+      border: 0;
+      padding: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
   }
 }
 
@@ -254,16 +283,22 @@ div.education {
     height: 38px;
   }
 
+  .topic-create-button__combo {
+    --d-button-border-radius: var(--d-input-border-radius);
+    flex: 1;
+    min-width: 0;
+  }
+
   .custom-post-bar-input {
     flex: 1 1 auto;
     min-width: 0;
     margin: 0;
     padding: 0.5em 0.65em;
     border: 1px solid var(--primary-low-mid);
-    border-radius: var(--d-input-border-radius);
     background: var(--secondary);
     color: var(--primary-medium);
     font-size: var(--font-0);
+    justify-content: flex-start;
     text-align: left;
     cursor: text;
 
@@ -271,10 +306,6 @@ div.education {
     &:focus-visible {
       border-color: var(--tertiary);
     }
-  }
-
-  .topic-drafts-menu-trigger {
-    margin-left: 0.5em;
   }
 }
 

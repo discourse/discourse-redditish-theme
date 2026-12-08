@@ -3,7 +3,7 @@ import { tracked } from "@glimmer/tracking";
 import { action } from "@ember/object";
 import { service } from "@ember/service";
 import { htmlSafe } from "@ember/template";
-import TagNotificationsButton from "discourse/select-kit/components/tag-notifications-button";
+import TagNotificationsTracking from "discourse/components/tag-notifications-tracking";
 import { or } from "discourse/truth-helpers";
 import { i18n } from "discourse-i18n";
 import AddToSidebar from "./add-to-sidebar";
@@ -95,10 +95,12 @@ export default class SidebarAboutTag extends Component {
             {{#if this.currentUser}}
               <div class="custom-right-sidebar_controls">
                 <CreateTopicButton class="btn-default" @icon="plus" />
-                <TagNotificationsButton
-                  @onChange={{this.changeTagNotificationLevel}}
-                  @value={{this.tagNotification.value.notification_level}}
-                />
+                {{#if this.tagNotification.value}}
+                  <TagNotificationsTracking
+                    @levelId={{this.tagNotification.value.notification_level}}
+                    @onChange={{this.changeTagNotificationLevel}}
+                  />
+                {{/if}}
                 <AddToSidebar @tag={{tag}} />
               </div>
             {{/if}}

@@ -7,6 +7,24 @@
 
   @include custom-topic-width;
 
+  &:has(.title-voting) {
+    grid-template-columns: auto minmax(0, 1fr);
+
+    .title-wrapper {
+      width: auto;
+      border-inline-start: 1px solid var(--secondary);
+      padding-inline-start: var(--topic-body-width-padding);
+    }
+  }
+
+  .title-voting {
+    --d-button-border-radius: 4px;
+
+    .voting-wrapper__count {
+      font-size: var(--font-0);
+    }
+  }
+
   h1 {
     font-size: var(--font-up-4);
 
@@ -59,10 +77,6 @@
 
 .names span.first {
   font-weight: normal;
-}
-
-.topic-list-header {
-  display: none;
 }
 
 .topic-list-body {
@@ -164,7 +178,7 @@
     color: var(--primary-700);
   }
 
-  timeline-replies {
+  .timeline-replies {
     font-weight: normal;
   }
 }
@@ -241,54 +255,4 @@ h3.suggested-topics-message {
 
 html:not(.footer-nav-visible) #topic-progress-wrapper {
   bottom: calc(env(safe-area-inset-bottom) + 1em);
-}
-
-// topic voting support
-.regular:has(.title-voting) {
-  #topic-title .title-wrapper {
-    border-left: 1px solid var(--secondary);
-    padding-left: 1em;
-    min-height: 4.5em;
-
-    @media screen and (width >= 925px) {
-      width: 80%;
-    }
-  }
-}
-
-.title-voting {
-  float: left;
-  width: auto;
-  box-sizing: border-box;
-  margin-top: 1em;
-  max-width: unset;
-  z-index: 2;
-  padding: 0 0.5em 0 0.75em;
-
-  @media screen and (width >= 768px) {
-    padding: 0 1em 0 1.75em;
-  }
-
-  .voting-wrapper {
-    flex-direction: column;
-
-    .vote-button {
-      margin: 0;
-    }
-  }
-
-  .vote-count-wrapper {
-    height: 2em;
-    color: var(--secondary);
-    border: none;
-    font-size: var(--font-up-2);
-  }
-
-  .vote-button {
-    font-size: var(--font-down-1);
-  }
-}
-
-.voting-wrapper.show-pointer .vote-count-wrapper:not(.no-votes):hover {
-  background: transparent;
 }

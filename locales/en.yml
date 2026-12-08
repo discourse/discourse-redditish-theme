@@ -7,6 +7,7 @@ en:
   about_admin_tip_headline: "Psst, hey admins!"
   about_category_admin_tip_description: "You can add a category description here by editing <a href=%{topicUrl}>this post</a>."
   post_input_placeholder: "Create topic"
+  show_in_sidebar: "Show in sidebar"
   about_tag: "About this tag"
   about_tag_admin_tip_description: "You can add a tag description here by <a href='%{editUrl}'>editing this tag</a>."
   recent_topics: "Recent topics"

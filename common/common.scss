@@ -16,7 +16,7 @@
 
   .discourse-no-touch & {
     &:hover {
-      border: 1px solid var(--redditish-border-highlight-color);
+      border-color: var(--redditish-border-highlight-color);
     }
   }
 }
